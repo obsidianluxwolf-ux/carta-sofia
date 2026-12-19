@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09060c" />
+  <title>Para Sofia</title>
+
+  <!-- Tipografía Editorial: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Lienzo WebGL 3D a pantalla completa -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Atmósfera sutil (viñeta + grano fílmico CSS puro) -->
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <!-- Halo sutil del cursor (solo dispositivos con puntero fino) -->
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Encabezado mínimo -->
+  <header class="hud" id="hud" aria-hidden="true">
+    <div class="hud__brand">Para Sofia</div>
+    <div class="hud__progress-track">
+      <div class="hud__progress-fill" id="hud-progress"></div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro" id="intro" aria-label="Para Sofia">
+    <div class="intro__content">
+      <h1 class="intro__title">Para Sofia</h1>
+
+      <div class="hold-wrap" id="hold-wrap">
+        <button
+          type="button"
+          class="hold-btn"
+          id="hold-btn"
+          aria-label="Entrar"
+        >
+          <svg class="hold-btn__svg" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="hold-btn__track" cx="90" cy="90" r="82" />
+            <circle class="hold-btn__ring" id="hold-ring" cx="90" cy="90" r="82" />
+          </svg>
+          <span class="hold-btn__core">
+            <span class="hold-btn__label" id="hold-label">Entrar</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="experience" id="experience" aria-hidden="true">
+    <!-- RECONOCIMIENTO (PINNED) -->
+    <section
+      class="chapter chapter--recognition"
+      id="chapter-1"
+      aria-label="Reconocimiento"
+    >
+      <div class="chapter__inner recognition__stage">
+        <blockquote class="recognition__quote" id="recognition-quote">
+          <span class="recognition__line">Sofia, a veces me cuesta encontrar las palabras exactas en el momento,</span>
+          <span class="recognition__line">pero no quiero dejar pasar más tiempo sin decirte las cosas como son,</span>
+          <span class="recognition__line recognition__line--accent">perdóname de verdad por haberte hecho sentir mal.</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CONSTELACIÓN INTERACTIVA (4 NODOS) -->
+    <section
+      class="chapter chapter--constellation"
+      id="chapter-2"
+      aria-labelledby="ch2-heading"
+    >
+      <div class="chapter__inner">
+        <div class="chapter__header">
+          <h2 class="chapter__title" id="ch2-heading">Lo que quiero decirte</h2>
+        </div>
+
+        <div class="constellation-grid" id="constellation-grid">
+          <article
+            class="star-card"
+            data-node="0"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Gustavo Adolfo Bécquer"
+          >
+            <div class="star-card__glow" aria-hidden="true"></div>
+            <h3 class="star-card__title">Gustavo Adolfo Bécquer</h3>
+            <p class="star-card__preview">
+              “¿Qué es poesía? ¿Y tú me lo preguntas? Poesía… eres tú.”
+            </p>
+          </article>
+
+          <article
+            class="star-card"
+            data-node="1"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Amado Nervo"
+          >
+            <div class="star-card__glow" aria-hidden="true"></div>
+            <h3 class="star-card__title">Amado Nervo</h3>
+            <p class="star-card__preview">
+              “El día que me quieras tendrá más luz que junio; la noche que me quieras será de plenilunio.”
+            </p>
+          </article>
+
+          <article
+            class="star-card"
+            data-node="2"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Mario Benedetti"
+          >
+            <div class="star-card__glow" aria-hidden="true"></div>
+            <h3 class="star-card__title">Mario Benedetti</h3>
+            <p class="star-card__preview">
+              Caminar contigo sin apuro, sabiendo que el mejor lugar siempre es a tu lado.
+            </p>
+          </article>
+
+          <article
+            class="star-card star-card--poetry"
+            data-node="3"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Pablo Neruda"
+          >
+            <div class="star-card__glow" aria-hidden="true"></div>
+            <h3 class="star-card__title">Pablo Neruda</h3>
+            <p class="star-card__preview">
+              Todo mi silencio guarda tu nombre, y toda mi calma empieza cuando vuelvo a mirarte.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA CARTA + CORAZÓN 3D -->
+    <section
+      class="chapter chapter--letter"
+      id="chapter-3"
+      aria-labelledby="ch3-heading"
+    >
+      <div class="chapter__inner letter-section">
+        <div class="chapter__header chapter__header--center">
+          <h2 class="chapter__title" id="ch3-heading">Para ti</h2>
+        </div>
+
+        <div class="envelope-stage" id="envelope-stage">
+          <div
+            class="envelope"
+            id="envelope"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-controls="letter-paper"
+            aria-label="Abrir"
+          >
+            <div class="envelope__back"></div>
+
+            <div class="envelope__sheet-preview" id="envelope-sheet-preview" aria-hidden="true">
+              <span class="envelope__sheet-line"></span>
+              <span class="envelope__sheet-line envelope__sheet-line--short"></span>
+              <span class="envelope__sheet-line"></span>
+            </div>
+
+            <div class="envelope__front" aria-hidden="true">
+              <div class="envelope__fold envelope__fold--left"></div>
+              <div class="envelope__fold envelope__fold--right"></div>
+              <div class="envelope__fold envelope__fold--bottom"></div>
+            </div>
+
+            <div class="envelope__flap" id="envelope-flap" aria-hidden="true">
+              <div class="envelope__flap-inner"></div>
+            </div>
+
+            <div class="envelope__seal" id="envelope-seal" aria-hidden="true">
+              <span>S</span>
+            </div>
+          </div>
+
+          <span class="envelope-trigger-label" id="envelope-open-label" aria-hidden="true">Abrir</span>
+
+          <!-- Carta desplegada con GSAP -->
+          <article class="letter-paper" id="letter-paper" aria-hidden="true">
+            <div class="letter-paper__header">
+              <span class="letter-paper__tag">Para Sofia</span>
+              <button
+                type="button"
+                class="letter-paper__toggle"
+                id="letter-close-btn"
+                aria-label="Cerrar"
+              >
+                Cerrar
+              </button>
+            </div>
+            <div class="letter-paper__body">
+              <p class="letter-paper__p">
+                Sofia, quiero empezar pidiéndote perdón de verdad, no te escribo esto para
+                justificarme ni para tener la razón, sino porque me importas demasiado y no quiero
+                que estemos mal.
+              </p>
+              <p class="letter-paper__p">
+                Lamento haber reaccionado mal y haberte hecho pasar un mal momento, prometo
+                escucharte con calma, ser más paciente y cuidar todo lo que tenemos.
+              </p>
+              <p class="letter-paper__p letter-paper__p--closing">
+                Ojalá me des la oportunidad de hablarlo contigo hoy, tranquilos y sin prisas.
+              </p>
+            </div>
+            <div class="letter-paper__footer">
+              <span class="letter-paper__signature">Con todo mi cariño</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE INTERACTIVO -->
+    <section
+      class="chapter chapter--finale"
+      id="chapter-4"
+      aria-labelledby="ch4-heading"
+    >
+      <div class="chapter__inner finale">
+        <h2 class="finale__title" id="ch4-heading">¿Lo conversamos hoy?</h2>
+        <p class="finale__subtitle">
+          Cuando te sientas lista, aquí voy a estar para escucharte con calma.
+        </p>
+
+        <!-- Slider táctil interactivo -->
+        <div class="slide-action" id="slide-action">
+          <div
+            class="slide-track"
+            id="slide-track"
+            role="slider"
+            tabindex="0"
+            aria-label="Desliza"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="slide-track__fill" id="slide-fill"></div>
+            <span class="slide-track__text" id="slide-text">Desliza</span>
+            <div class="slide-thumb" id="slide-thumb" aria-hidden="true">
+              <span class="slide-thumb__dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado final revelado al completar el slider -->
+        <div class="finale-reveal" id="finale-reveal" aria-hidden="true">
+          <div class="finale-reveal__badge">Gracias por leerme, Sofia</div>
+          <p class="finale-reveal__message">
+            No hace falta apurarnos, cuando quieras escríbeme y lo hablamos con toda la calma del
+            mundo.
+          </p>
+          <a
+            class="whatsapp-btn"
+            id="whatsapp-btn"
+            href="https://wa.me/51997021966?text=Hola%20ya%20vi%20la%20p%C3%A1gina..."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Escríbeme</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL GLASSMORPHISM (NODOS 1, 2, 3) -->
+  <div class="modal-backdrop" id="node-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="node-modal-title">
+    <div class="modal-card" id="node-modal-card">
+      <div class="modal-card__top">
+        <h3 class="modal-card__title" id="node-modal-title"></h3>
+        <button type="button" class="modal-close" id="node-modal-close" aria-label="Cerrar">
+          <span>&times;</span>
+        </button>
+      </div>
+      <div class="modal-card__body" id="node-modal-body"></div>
+      <p class="modal-card__footnote" id="node-modal-footnote"></p>
+    </div>
+  </div>
+
+  <!-- VISTA EDITORIAL A PANTALLA COMPLETA (POEMA) -->
+  <div class="poetry-overlay" id="poetry-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="poetry-title">
+    <div class="poetry-overlay__chrome">
+      <button type="button" class="poetry-overlay__close" id="poetry-close" aria-label="Cerrar">
+        <span>Cerrar</span>
+      </button>
+    </div>
+
+    <div class="poetry-overlay__scroll">
+      <article class="poetry-sheet" id="poetry-sheet">
+        <h2 class="poetry-sheet__title" id="poetry-title"></h2>
+        <div class="poetry-sheet__verses" id="poetry-verses"></div>
+        <footer class="poetry-sheet__footer">
+          <p class="poetry-sheet__note" id="poetry-note"></p>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <!-- Librerías ligeras por CDN (compatibles abriendo index.html localmente) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
